@@ -66,6 +66,29 @@ pub struct KeyboardState {
     pub peripherals: Vec<PeripheralStatus>,
     /// True once layout + keymap have been read in this session.
     pub loaded: bool,
+    /// Layer that only signals "show/hide the viewer" (the layer named
+    /// `viewer` in keyboard.toml). Never shown as the active layer.
+    pub toggle_layer: Option<u8>,
+    /// While the keyboard sits on `toggle_layer` (the key is held).
+    pub in_toggle_layer: bool,
+    /// Counts presses of the toggle key; the UI flips visibility on change.
+    pub toggle_count: u32,
+}
+
+impl KeyboardState {
+    /// Apply a layer reported by the firmware. Entering `toggle_layer` counts
+    /// one toggle and keeps showing the layer that was active before it.
+    fn set_layer(&mut self, layer: u8) {
+        if Some(layer) == self.toggle_layer {
+            if !self.in_toggle_layer {
+                self.in_toggle_layer = true;
+                self.toggle_count = self.toggle_count.wrapping_add(1);
+            }
+        } else {
+            self.in_toggle_layer = false;
+            self.current_layer = layer;
+        }
+    }
 }
 
 impl KeyboardState {
@@ -88,8 +111,14 @@ pub type Shared = Arc<Mutex<KeyboardState>>;
 
 /// Start the connection thread. `on_change` is called whenever the state
 /// changes (the UI uses it to request a repaint).
-pub fn spawn(on_change: impl Fn() + Send + 'static) -> (Shared, mpsc::UnboundedSender<Command>) {
-    let shared: Shared = Arc::default();
+pub fn spawn(
+    toggle_layer: Option<u8>,
+    on_change: impl Fn() + Send + 'static,
+) -> (Shared, mpsc::UnboundedSender<Command>) {
+    let shared: Shared = Arc::new(Mutex::new(KeyboardState {
+        toggle_layer,
+        ..Default::default()
+    }));
     let (tx, rx) = mpsc::unbounded_channel();
     let thread_shared = shared.clone();
     std::thread::Builder::new()
@@ -184,7 +213,7 @@ async fn run_session(
             {
                 let mut s = shared.lock().unwrap();
                 match event {
-                    TopicEvent::LayerChange(layer) => s.current_layer = layer,
+                    TopicEvent::LayerChange(layer) => s.set_layer(layer),
                     TopicEvent::LedIndicatorChange(leds) => s.leds = Some(leds),
                     _ => continue,
                 }
@@ -282,7 +311,7 @@ async fn load_everything(client: &Client, shared: &Shared) -> Result<(), RynkHos
         s.layout = placements;
         s.keymap = keymap;
         s.default_layer = default_layer;
-        s.current_layer = current_layer;
+        s.set_layer(current_layer);
         s.leds = leds;
         s.loaded = true;
     }
@@ -301,7 +330,7 @@ async fn poll_status(client: &Client, shared: &Shared) -> Result<(), RynkHostErr
     let layer = client.get_current_layer().await?;
     let mut s = shared.lock().unwrap();
     s.peripherals = peripherals;
-    s.current_layer = layer;
+    s.set_layer(layer);
     Ok(())
 }
 
@@ -311,5 +340,24 @@ pub fn battery_text(b: &BatteryStatus) -> Option<String> {
         BatteryStatus::Available { level: Some(l), .. } => Some(format!("{l}%")),
         BatteryStatus::Available { level: None, .. } => Some("?%".into()),
         BatteryStatus::Unavailable => None,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn toggle_layer_counts_entries_and_keeps_the_real_layer() {
+        let mut s = KeyboardState { toggle_layer: Some(7), ..Default::default() };
+        s.set_layer(4); // hold Space
+        s.set_layer(7); // tap the viewer key: pushed topic...
+        s.set_layer(7); // ...and the 5 s poll while still held: no double count
+        assert_eq!((s.toggle_count, s.current_layer), (1, 4));
+        s.set_layer(4); // released
+        s.set_layer(7); // second tap
+        assert_eq!((s.toggle_count, s.current_layer), (2, 4));
+        s.set_layer(0);
+        assert_eq!((s.toggle_count, s.current_layer), (2, 0));
     }
 }

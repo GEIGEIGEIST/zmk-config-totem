@@ -18,20 +18,58 @@ pub struct ViewerApp {
     /// `Some(layer)` while the user pins a layer to look at; `None` = follow
     /// the keyboard's active layer.
     pinned: Option<u8>,
+    /// Whether the window is currently shown.
+    visible: bool,
+    /// `toggle_count` already acted on (see `KeyboardState::toggle_count`).
+    seen_toggles: u32,
+    /// Hide on the first frame (`--hidden`).
+    hide_on_start: bool,
 }
 
 impl ViewerApp {
-    pub fn new(state: Shared, commands: UnboundedSender<Command>, layer_names: Vec<String>) -> Self {
+    pub fn new(
+        state: Shared,
+        commands: UnboundedSender<Command>,
+        layer_names: Vec<String>,
+        start_hidden: bool,
+    ) -> Self {
         Self {
             state,
             commands,
             layer_names,
             pinned: None,
+            visible: true,
+            seen_toggles: 0,
+            hide_on_start: start_hidden,
+        }
+    }
+
+    fn set_visible(&mut self, ctx: &egui::Context, visible: bool) {
+        self.visible = visible;
+        ctx.send_viewport_cmd(egui::ViewportCommand::Visible(visible));
+        if visible {
+            // Back to following the keyboard; don't steal focus from where you type.
+            self.pinned = None;
         }
     }
 }
 
 impl eframe::App for ViewerApp {
+    // Runs even while the window is hidden (eframe keeps the logic ticking and
+    // the connection thread requests a repaint on every change), so the
+    // keyboard's toggle key can bring the window back.
+    fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        if std::mem::take(&mut self.hide_on_start) {
+            self.set_visible(ctx, false);
+        }
+        let count = self.state.lock().unwrap().toggle_count;
+        let presses = count.wrapping_sub(self.seen_toggles);
+        self.seen_toggles = count;
+        if presses % 2 == 1 {
+            self.set_visible(ctx, !self.visible);
+        }
+    }
+
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         // Copy the state out so the connection thread is never blocked on us.
         let state = self.state.lock().unwrap().clone();
@@ -86,6 +124,14 @@ impl ViewerApp {
             }
 
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                let hide_tip = if state.toggle_layer.is_some() {
+                    "Hide (the viewer key on the keyboard shows it again)"
+                } else {
+                    "Hide (no `viewer` layer in keyboard.toml: restart to show again)"
+                };
+                if ui.small_button("—").on_hover_text(hide_tip).clicked() {
+                    self.set_visible(ui.ctx(), false);
+                }
                 if state.loaded
                     && ui
                         .small_button("⟳")
@@ -125,6 +171,9 @@ impl ViewerApp {
         ui.horizontal_wrapped(|ui| {
             ui.spacing_mut().item_spacing.x = 4.0;
             for layer in 0..caps.num_layers {
+                if Some(layer) == state.toggle_layer {
+                    continue;
+                }
                 let mut text = egui::RichText::new(self.layer_names.layer_name(layer)).small();
                 if layer == state.current_layer {
                     text = text.strong();

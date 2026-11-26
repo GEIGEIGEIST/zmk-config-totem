@@ -226,13 +226,14 @@ keys = """
 [[keymap.layer]]
 name = "f_and_arr"
 # No extra mods here: they come from the home-row mods, held BEFORE the Space thumb.
+# Q position: MO(7) = show/hide totem-viewer (hold Space, tap Q).
 #   Ctrl+Shift+Left = hold N + E (right hand), hold Space, tap Left
 #   Alt+F4          = hold R (left hand), hold Space, tap F4
 keys = """
-     No  No    Up     No     No     F10  F7  F8  F9  No
-     No  Left  Down   Right  No     F11  F4  F5  F6  No
-  _  No  No    No     No     No     F12  F1  F2  F3  TO(0) _
-               No     TO(4)  No     No   No  No
+     MO(7)  No    Up     No     No     F10  F7  F8  F9  No
+     No     Left  Down   Right  No     F11  F4  F5  F6  No
+  _  No     No    No     No     No     F12  F1  F2  F3  TO(0) _
+                  No     TO(4)  No     No   No  No
 """
 
 [[keymap.layer]]
@@ -256,4 +257,16 @@ keys = """
          MT(A, LGui, HRM)   MT(S, LAlt, HRM)   MT(D, LShift, HRM)   MT(F, LCtrl, HRM)  G       H       MT(J, RCtrl, HRM)  MT(K, RShift, HRM)   MT(L, LAlt, HRM)   MT(Insert, RGui, HRM)
   LShift Z                  MT(X, RAlt, HRM)   C                    V                  B       N       M                  Comma                MT(Dot, RAlt, HRM) TO(0)  RShift
                               LT(5, Delete, THUMB) Backspace       LT(1, Enter, THUMB) LT(2, Tab, THUMB) LT(4, Space, THUMB_SPACE) MO(3)
+"""
+
+[[keymap.layer]]
+name = "viewer"
+# Signal-only layer: totem-viewer shows/hides its window whenever the keyboard
+# enters it (MO(7) on f_and_arr, i.e. hold Space + tap Q). All transparent, so
+# it never changes what any key does. Keep it the LAST layer and keep its name.
+keys = """
+     _  _  _  _  _     _  _  _  _  _
+     _  _  _  _  _     _  _  _  _  _
+  _  _  _  _  _  _     _  _  _  _  _  _
+           _  _  _     _  _  _
 """

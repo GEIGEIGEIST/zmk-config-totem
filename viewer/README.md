@@ -22,6 +22,22 @@ RMK's own [`rynk`](https://crates.io/crates/rynk) + [`rynk-usb`](https://crates.
 (on top of the pure-Rust [`nusb`](https://crates.io/crates/nusb)) for the
 protocol, `tokio`, `serde` + `toml`. No libusb, no C dependencies.
 
+## Show/hide from the keyboard
+
+Leave the viewer running in the background and call it up only when you
+need it: **hold Space and tap Q** (the `Q` position on the `f_and_arr`
+layer). Do it again to hide it. The `—` button in the header hides it too.
+
+Start it with `--hidden` (e.g. from autostart) and it stays out of sight
+until you press the key.
+
+How it works: the key is `MO(7)`, and layer 7 is the all-transparent
+`viewer` layer at the end of `rmk/keyboard.toml`. Entering it changes
+nothing on the keyboard, but the firmware pushes the layer change over
+Rynk, and the viewer takes it as "toggle" instead of showing that layer.
+So it needs no global hotkeys, no extra driver, and works the same on
+every OS. Keep the layer named `viewer`; the viewer finds it by name.
+
 ## Get it
 
 **Download:** every push that touches `viewer/` builds Linux, Windows and
@@ -55,12 +71,16 @@ WinUSB driver for the Rynk interface.
 ## Options
 
 ```text
-totem-viewer [--config <keyboard.toml>] [--no-top]
+totem-viewer [--config <keyboard.toml>] [--no-top] [--hidden]
 
 --config <path>   read layer names from this keyboard.toml instead of the one
                   bundled at build time
 --no-top          don't keep the window above other windows
+--hidden          start hidden; Space+Q on the keyboard shows it
 ```
+
+On Linux the viewer runs through X11 (XWayland) even on a Wayland desktop,
+because Wayland doesn't let an app hide/show its own window or stay on top.
 
 Rynk doesn't send layer names, so they come from `rmk/keyboard.toml`. It's
 baked into the binary at build time. Rebuild the viewer (or pass `--config`) after
