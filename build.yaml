@@ -1,6 +1,16 @@
+# This file generates the GitHub Actions matrix
+# For simple board + shield combinations, add them
+# to the top level board and shield arrays, for more
+# control, add individual board + shield combinations to
+# the `include` property, e.g:
+#
+---
 include:
   - board: seeeduino_xiao_ble
     shield: totem_left
   - board: seeeduino_xiao_ble
     shield: totem_right
-# there is no settingsreset (needed) for the XIAO
+  - board: seeeduino_xiao_ble
+    shield: totem_dongle nice_view_adapter dongle_display_view_seeeduino_xiao_ble
+  - board: seeeduino_xiao_ble
+    shield: settings_reset
