@@ -69,10 +69,10 @@
             //                                     ┗━━━━━━━━━━━┻━━━━━━━━━━━┻━━━━━━━━━━━┛   ┗━━━━━━━━━━━┻━━━━━━━━━━━┻━━━━━━━━━━━┛
 
             bindings = <
-                 &kp Q  &kp W           &kp F        &kp P             &kp B      &kp J      &kp L              &kp U                &kp Y            &kp SQT
-                 &kp A  &mt LEFT_ALT R  &mt LCTRL S  &mt LEFT_SHIFT T  &kp G      &kp M      &mt RIGHT_SHIFT N  &mt RIGHT_CONTROL E  &mt RIGHT_ALT I  &kp O
-&kp LA(LC(TAB))  &kp Z  &kp X           &kp C        &kp D             &kp V      &kp K      &kp H              &kp COMMA            &kp DOT          &kp FSLH  &kp RIGHT_GUI
-                                        &lt L_FUN ESC  &lt L_NUM SPACE  &lt L_SYM TAB  &lt L_MEDIA DEL  &lt L_NAV BACKSPACE  &lt L_MOUSE ENTER
+                 &kp Q  &kp W           &kp F          &kp P             &kp B          &kp J            &kp L                &kp U                &kp Y            &kp SQT
+                 &kp A  &mt LEFT_ALT R  &mt LCTRL S    &mt LEFT_SHIFT T  &kp G          &kp M            &mt RIGHT_SHIFT N    &mt RIGHT_CONTROL E  &mt RIGHT_ALT I  &kp O
+&kp LA(LC(TAB))  &kp Z  &kp X           &kp C          &kp D             &kp V          &kp K            &kp H                &kp COMMA            &kp DOT          &kp FSLH  &kp RIGHT_GUI
+                                        &lt L_FUN ESC  &lt L_NUM SPACE   &lt L_SYM TAB  &lt L_MEDIA DEL  &lt L_NAV BACKSPACE  &lt L_MOUSE ENTER
             >;
         };
 
@@ -90,10 +90,10 @@
         android_layer {
             label = "ANDROID";
             bindings = <
-  &trans         &trans &trans &trans &trans   &trans &trans &trans &trans &trans
-  &mt LEFT_GUI A &trans &trans &trans &trans   &trans &trans &trans &trans &trans
-  &kp LA(TAB)    &trans &trans &trans &trans &trans   &trans &trans &trans &trans &trans &trans
-                        &trans &trans &trans   &trans &trans &trans
+             &trans          &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+             &mt LEFT_GUI A  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&kp LG(TAB)  &trans          &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                                     &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
@@ -116,7 +116,7 @@
             bindings = <
        &kp INS    &kp HOME   &kp UP     &kp END    &kp PG_UP      &none  &to L_BASE       &tog L_QWERTY  &sys_reset  &soft_off
        &kp CAPS   &kp LEFT   &kp DOWN   &kp RIGHT  &kp PAGE_DOWN  &none  &kp RIGHT_SHIFT  &kp RCTRL      &kp RALT    &none
-&none  &kp LC(Z)  &kp LC(X)  &kp LC(C)  &kp LC(V)  &kp LC(Y)      &tog L_ANDROID  &to L_MOUSE  &none  &none  &none  &bootloader
+&none  &kp LC(Z)  &kp LC(X)  &kp LC(C)  &kp LC(V)  &kp LC(Y)      &none  &to L_MOUSE      &tog 2         &none       &none      &bootloader
                              &kp ESC    &kp SPACE  &kp TAB        &none  &none            &none
             >;
         };
@@ -125,8 +125,8 @@
             bindings = <
               &to L_GAME    &ext_power EP_OFF  &ext_power EP_ON  &out OUT_BLE      &out OUT_USB    &studio_unlock  &to L_BASE       &tog L_QWERTY  &sys_reset  &soft_off
               &kp C_PREV    &kp C_VOL_DN       &kp C_VOLUME_UP   &kp C_NEXT        &bt BT_CLR      &none           &kp RIGHT_SHIFT  &kp RCTRL      &kp RALT    &none
-&bt BT_SEL 4  &bt BT_SEL 3  &bt BT_SEL 2       &bt BT_SEL 1      &bt BT_SEL 0      &bt BT_CLR_ALL  &tog L_ANDROID  &to L_MOUSE  &none  &none  &none  &bootloader
-                                               &kp C_STOP        &kp C_PLAY_PAUSE  &kp C_MUTE      &none  &none            &none
+&bt BT_SEL 4  &bt BT_SEL 3  &bt BT_SEL 2       &bt BT_SEL 1      &bt BT_SEL 0      &bt BT_CLR_ALL  &none           &to L_MOUSE      &tog 2         &none       &none      &bootloader
+                                               &kp C_STOP        &kp C_PLAY_PAUSE  &kp C_MUTE      &none           &none            &none
             >;
 
             label = "media";
@@ -134,10 +134,10 @@
 
         number_layer {
             bindings = <
-             &soft_off  &sys_reset    &tog L_QWERTY     &to L_BASE  &none  &kp LEFT_BRACKET  &kp N7        &kp N8        &kp N9        &kp RIGHT_BRACKET
-             &none      &kp LEFT_ALT  &kp LEFT_CONTROL  &kp LSHFT   &none  &kp EQUAL         &kp NUMBER_4  &kp N5        &kp NUMBER_6  &kp SEMI
-&bootloader  &none      &none         &kp TAB           &to L_MOUSE  &tog L_ANDROID  &kp BACKSLASH  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp GRAVE  &none
-                                      &none             &none      &none  &kp MINUS         &kp N0        &kp PERIOD
+             &soft_off  &sys_reset    &tog L_QWERTY     &to L_BASE   &none    &kp LEFT_BRACKET  &kp N7        &kp N8        &kp N9        &kp RIGHT_BRACKET
+             &none      &kp LEFT_ALT  &kp LEFT_CONTROL  &kp LSHFT    &none    &kp EQUAL         &kp NUMBER_4  &kp N5        &kp NUMBER_6  &kp SEMI
+&bootloader  &none      &none         &tog 2            &to L_MOUSE  &kp TAB  &kp BACKSLASH     &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp GRAVE          &none
+                                      &none             &none        &none    &kp MINUS         &kp N0        &kp PERIOD
             >;
 
             label = "NUM";
@@ -160,10 +160,10 @@
             //                                     ┗━━━━━━━━━━━┻━━━━━━━━━━━┻━━━━━━━━━━━┛   ┗━━━━━━━━━━━┻━━━━━━━━━━━┻━━━━━━━━━━━┛
 
             bindings = <
-             &soft_off  &sys_reset    &tog L_QWERTY     &to L_BASE  &none  &kp LEFT_BRACE  &kp AMPERSAND         &kp ASTERISK           &kp LEFT_PARENTHESIS  &kp RIGHT_BRACE
-             &none      &kp LEFT_ALT  &kp LEFT_CONTROL  &kp LSHFT   &none  &kp PLUS        &kp DOLLAR            &kp PERCENT            &kp CARET             &kp COLON
-&bootloader  &none      &none         &none             &to L_MOUSE  &tog L_ANDROID  &kp PIPE  &kp EXCL  &kp AT_SIGN  &kp HASH  &kp TILDE  &none
-                                      &none             &none      &none  &kp UNDERSCORE  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS
+             &soft_off  &sys_reset    &tog L_QWERTY     &to L_BASE   &none  &kp LEFT_BRACE  &kp AMPERSAND         &kp ASTERISK           &kp LEFT_PARENTHESIS  &kp RIGHT_BRACE
+             &none      &kp LEFT_ALT  &kp LEFT_CONTROL  &kp LSHFT    &none  &kp PLUS        &kp DOLLAR            &kp PERCENT            &kp CARET             &kp COLON
+&bootloader  &none      &none         &tog 2            &to L_MOUSE  &none  &kp PIPE        &kp EXCL              &kp AT_SIGN            &kp HASH              &kp TILDE        &none
+                                      &none             &none        &none  &kp UNDERSCORE  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS
             >;
         };
 
@@ -184,18 +184,18 @@
             //                                     ┗━━━━━━━━━━━┻━━━━━━━━━━━┻━━━━━━━━━━━┛   ┗━━━━━━━━━━━┻━━━━━━━━━━━┻━━━━━━━━━━━┛
 
             bindings = <
-             &soft_off  &sys_reset  &tog L_QWERTY  &to L_BASE  &none  &kp LG(LS(S))    &kp F7         &kp F8     &kp F9  &kp F12
-             &none      &kp LALT    &kp LCTRL      &kp LSHFT   &none  &kp SCROLLLOCK   &kp F4         &kp F5     &kp F6  &kp F11
-&bootloader  &none      &none       &none          &to L_MOUSE  &tog L_ANDROID  &kp PAUSE_BREAK  &kp F1  &kp F2  &kp F3  &kp F10  &none
-                                    &none      &none      &none  &kp DEL          &kp BACKSPACE  &kp ENTER
+             &soft_off  &sys_reset  &tog L_QWERTY  &to L_BASE   &none  &kp LG(LS(S))    &kp F7         &kp F8     &kp F9  &kp F12
+             &none      &kp LALT    &kp LCTRL      &kp LSHFT    &none  &kp SCROLLLOCK   &kp F4         &kp F5     &kp F6  &kp F11
+&bootloader  &none      &none       &tog 2         &to L_MOUSE  &none  &kp PAUSE_BREAK  &kp F1         &kp F2     &kp F3  &kp F10  &none
+                                    &none          &none        &none  &kp DEL          &kp BACKSPACE  &kp ENTER
             >;
         };
 
         GAME {
             bindings = <
-            &kp TAB    &kp Q  &kp W     &kp E      &kp R  &kp Y  &kp U     &kp I      &kp O       &kp P
-            &kp LSHFT  &kp A  &kp S     &kp D      &kp F  &kp H  &kp J     &kp K      &kp L       &kp SEMICOLON
-&kp ESCAPE  &kp LCTRL  &kp Z  &kp X     &kp C      &kp V  &kp N  &kp M     &kp COMMA  &kp PERIOD  &kp C_PP       &kp LA(LC(TAB))
+            &kp TAB    &kp Q  &kp W     &kp E      &kp R       &kp Y       &kp U     &kp I      &kp O       &kp P
+            &kp LSHFT  &kp A  &kp S     &kp D      &kp F       &kp H       &kp J     &kp K      &kp L       &kp SEMICOLON
+&kp ESCAPE  &kp LCTRL  &kp Z  &kp X     &kp C      &kp V       &kp N       &kp M     &kp COMMA  &kp PERIOD  &kp C_PP       &kp LA(LC(TAB))
                               &kp LALT  &kp SPACE  &mo L_GADJ  &to L_BASE  &kp BSPC  &kp ENTER
             >;
 
