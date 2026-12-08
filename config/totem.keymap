@@ -108,8 +108,8 @@
 
         media_layer {
             bindings = <
-              &to 7         &ext_power EP_OFF  &ext_power EP_ON  &out OUT_BLE      &out OUT_USB    &none  &to 0            &tog 1     &sys_reset  &soft_off
-              &kp C_PREV    &kp C_VOL_DN       &kp C_VOLUME_UP   &kp C_NEXT        &bt BT_CLR      &none  &kp RIGHT_SHIFT  &kp RCTRL  &kp RALT    &none
+              &to 7         &ext_power EP_OFF  &ext_power EP_ON  &out OUT_BLE      &out OUT_USB    &studio_unlock  &to 0            &tog 1     &sys_reset  &soft_off
+              &kp C_PREV    &kp C_VOL_DN       &kp C_VOLUME_UP   &kp C_NEXT        &bt BT_CLR      &none           &kp RIGHT_SHIFT  &kp RCTRL  &kp RALT    &none
 &bt BT_SEL 4  &bt BT_SEL 3  &bt BT_SEL 2       &bt BT_SEL 1      &bt BT_SEL 0      &bt BT_CLR_ALL  &none  &to 9            &none      &none       &none      &bootloader
                                                &kp C_STOP        &kp C_PLAY_PAUSE  &kp C_MUTE      &none  &none            &none
             >;
